@@ -13,10 +13,19 @@ jobs:
   tag-release:
     runs-on: ubuntu-latest
     needs: [tests]
+    env:
+      APP_CLIENT_ID: ${{ secrets.APP_CLIENT_ID }}
     steps:
+      - name: Mint GitHub App token
+        id: app
+        if: env.APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ env.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
       - uses: actions/checkout@v5
         with:
-          token: ${{ secrets.GH_TOKEN }}
+          token: ${{ steps.app.outputs.token || secrets.GH_TOKEN }}
       - name: Use Node.js
         uses: actions/setup-node@v4
         with:
