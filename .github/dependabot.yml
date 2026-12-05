@@ -13,8 +13,12 @@ updates:
       default-days: 7
     groups:
       all:
+        applies-to: version-updates
         patterns:
           - "*"
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
     commit-message: # force conventional commits standard
       prefix: fix
       prefix-development: chore
