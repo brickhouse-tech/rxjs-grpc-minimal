@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.2.38](https://github.com/brickhouse-tech/rxjs-grpc-minimal/compare/v0.2.37...v0.2.38) (2026-12-05)
+
 ## [0.2.37](https://github.com/brickhouse-tech/rxjs-grpc-minimal/compare/v0.2.36...v0.2.37) (2026-12-03)
 
 ## [0.2.36](https://github.com/brickhouse-tech/rxjs-grpc-minimal/compare/v0.2.35...v0.2.36) (2026-12-01)
